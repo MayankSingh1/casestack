@@ -239,11 +239,24 @@ Use confidence levels:
     /before-after/
 ```
 
+## Beat Mapping and Early Flags
+
+After extraction, map everything to the 8 beats in `references/story-frameworks.md` (Context, Problem, Research, Insight, Decisions, Solution, Validation, Impact) and note which beats are empty.
+
+Also set or flag:
+- **`aiLayer.isAIProduct`**: true when the product itself uses AI (assistant, agent, recommender, summarizer, classifier). This is not the same as the designer using AI tools.
+- **Solution-first problem**: problem text that starts with "redesign", "revamp", "improve the UX", or "add AI". Flag it for the U-B-I-B builder in the interview.
+- **Activity lists**: process text like "conducted interviews, created personas, built wireframes". Flag it to be rewritten as decisions.
+- **Findings dumps**: more than five research findings. Flag them for insight distillation.
+- **Real names** of participants or customers. Flag them for anonymization.
+- **Unsourced numbers**: record each number with its source, or mark it `source: unknown`.
+
 ## Handoff to Interview
 
 After extraction, output:
 1. The structured content JSON
 2. Confidence assessment
 3. List of missing/uncertain fields requiring user input
+4. Beat coverage (which of the 8 beats are empty or thin) and the early flags above
 
 The interview sub-skill will use this to generate targeted questions.

@@ -125,7 +125,12 @@ casestack/
 │   ├── career-levels.md      # Student → principal: priorities, tone, thresholds
 │   ├── ai-portfolio-rules.md # Five rules for using AI in a portfolio
 │   ├── writing-rules.md      # Content guidelines
-│   └── nda-handling.md       # Confidentiality guide
+│   ├── nda-handling.md       # Confidentiality guide
+│   ├── story-frameworks.md   # CPPPR card, 8 beats, alternative framings
+│   ├── problem-statement.md  # U-B-I-B problem statement builder
+│   ├── research-depth.md     # Research context, insights, use cases
+│   ├── ai-native-case-study.md # AI layer for AI products
+│   └── hiring-lens.md        # Reader passes, signals, red flags
 ├── research/
 │   └── case-study-patterns.md # Analysis of 12 senior portfolios
 ├── examples/
@@ -200,9 +205,43 @@ Verifies and scores the case study:
 - Scores against the rubric using your level's thresholds
 - Reports gaps and recommendations
 
+## How a Case Study Is Framed
+
+Every case study is **one story at two lengths**: a CPPPR overview card a reviewer can scan in a minute, and an 8-beat article for the full read.
+
+```mermaid
+flowchart TD
+    A[Case study kind] --> B[Level + track]
+    B --> C[Target company, role aim,<br/>standout skills, source mode]
+    C --> D{More than one project?}
+    D -- yes --> E[Project picker]
+    D -- no --> F
+    E --> F[Framing: 8-beat default,<br/>HIRE, JTBD-led, story arc]
+    F --> G[Ingest] --> H[Interview by beat] --> I[Write: card + article]
+    I --> J[Page] --> K[Review: 4 reader passes]
+    K -- gaps --> H
+    K -- pass --> L[Publish]
+```
+
+```mermaid
+flowchart LR
+    subgraph Card["CPPPR overview card"]
+      C1[Context] --> P1[Problem] --> P2[Process] --> P3[Proposal] --> R1[Result]
+    end
+    subgraph Article["8-beat article"]
+      b1[1 Context] --> b2[2 Problem] --> b3[3 Research] --> b4[4 Insight] --> b5[5 Decisions] --> b6[6 Solution] --> b7[7 Validation] --> b8[8 Impact]
+    end
+```
+
+- **Problem statement** uses U-B-I-B: User, Barrier, Impact, Business, with evidence. "Redesign" is a solution, not a problem (`references/problem-statement.md`).
+- **Research** shows context and the top three to five insights, each tied to a decision (`references/research-depth.md`).
+- **AI products** add an AI layer: boundary, failure handling, trust, evaluation (`references/ai-native-case-study.md`).
+- **Review** reads the page the way a hiring manager does: headline, skim, read, probe (`references/hiring-lens.md`).
+- **Sources**: built-in frameworks by default. You can also keep your own study notes in a git-ignored `private/` folder; it is never published (`private/README.md` if present).
+
 ## Case Study Sections
 
-A complete case study includes these sections at every level. The depth expected in each grows with seniority:
+The 12 sections below are supporting blocks inside the 8 beats (see `skills/case-study/architecture/SKILL.md`). The depth expected in each grows with seniority:
 
 | Section | Purpose |
 |---------|---------|

@@ -9,12 +9,23 @@ All notable changes to casestack-skills will be documented in this file.
 - `references/career-levels.md`: per-level priorities, interview questions, writing tone, and score thresholds
 - Content model fields: `meta.designerLevel`, `meta.roleTrack`, `meta.targetLevel`, `meta.projectType`
 - Guidance for concept, academic, and bootcamp projects
+- **Story framework**: every case study ships as a CPPPR overview card plus an 8-beat article (Context, Problem, Research, Insight, Decisions, Solution, Validation, Impact) with story headings. Alternative framings: HIRE, JTBD-led, story arc
+- New references: `story-frameworks.md`, `problem-statement.md` (U-B-I-B builder), `research-depth.md`, `ai-native-case-study.md`, `hiring-lens.md`
+- Router steps for target company type, role aim, standout skills, source mode (public, private notes, verbatim), project picker, and framing choice
+- Content model fields: `target`, `sourceMode`, `framing`, `overviewCard`, `storyHeadings`, `problemStatement`, `whyNow`, `researchContext`, `insights`, `useCases`, `aiLayer` (all optional)
+- Review: four reader-pass gates, red-flag word scan, insights ≤ 5, research placement, impact baseline, AI layer and target-emphasis checks
+- `validate.js` checks the new references and the optional new fields
+- `private/` folder (git-ignored, not packaged) for personal study notes
 
 ### Changed
 - Casestack now supports UX and product designers at every level, not only senior designers
 - `references/senior-rubric.md` renamed to `references/case-study-rubric.md`, with per-level thresholds. `getReferencePath('senior-rubric')` still works as an alias
 - Interview, write, review, and architecture skills calibrate to the designer's level
 - "Seniority signals" renamed to "level signals"
+- Interview asks beat by beat and builds the problem statement one letter at a time; ingest maps content into beats and flags AI products, solution-first problems, and findings dumps
+- Rubric: U-B-I-B scoring for problem framing, insight-based research scoring, hiring-lens gates and red-flag deductions
+- Page generator renders overview card and 8 beats with existing components (`SectionBlock`, `NumberedPhase`, `MetricCallout`, `DecisionCard`)
+- Fictional example updated with a U-B-I-B statement, research context, insights, overview card, and story headings
 
 ## [1.1.0] - 2026-10-13
 

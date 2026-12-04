@@ -25,6 +25,38 @@ ls -la src/app/      # App Router in src
 ls -la src/pages/    # Pages Router in src
 ```
 
+### 1b. Page Order: Card + 8 Beats
+
+Every preset renders the same order (`references/story-frameworks.md`):
+
+```
+Hero (impact-first for lead/senior-to-staff) → Overview card (CPPPR)
+→ 1 Context → 2 Problem → 3 Research → 4 Insight → 5 Decisions
+→ 6 Solution → 7 Validation → 8 Impact (+ reflection, what's next) → NextProject
+```
+
+```ts
+const BEATS = ['context','problem','research','insight','decisions','solution','validation','impact'] as const;
+const BEAT_LABELS = { context:'Context', problem:'Problem', research:'Research', insight:'Insight',
+  decisions:'Decisions', solution:'Solution', validation:'Validation', impact:'Impact' };
+```
+
+Component mapping (no new components needed):
+
+| Content | Component |
+|---------|-----------|
+| Overview card | `SectionBlock` + `ImageWithCaption` (hero screen) + `MetricCallout` (result) |
+| Beat eyebrow (01/08 …) | `NumberedPhase` with `showProgress={false}` |
+| Story heading | `SectionBlock` `title` (from `storyHeadings`) |
+| Problem statement | `Quote` styled as a callout, or bold paragraph |
+| Insights (≤5) | Numbered list inside the Insight `SectionBlock` |
+| Decisions + rejected options | `DecisionCard` |
+| Before/after key screens (2–3) | `BeforeAfter` or `ImageComparisonSlider` |
+| AI boundary map | Table inside Decisions or Solution |
+| Impact metrics | `MetricCallout` / `CountUpMetric`, with labels for simulated or projected numbers |
+
+The table of contents lists the story headings, so the TOC alone tells the story.
+
 ### 2. Detect Styling System
 
 Check in order:
@@ -506,11 +538,21 @@ export default async function CaseStudyPage({ params }: Props) {
         <TableOfContents items={caseStudy.toc} sticky />
         
         <main>
-          <SectionBlock id="tldr" title="TL;DR">
-            {caseStudy.tldr}
+          {/* Overview card (CPPPR): scannable in one minute */}
+          <SectionBlock id="overview" title={caseStudy.overviewCard?.headline ?? 'Overview'}>
+            {/* context, problem, process bullets, proposal + hero image */}
+            <MetricCallout metrics={caseStudy.impact.metrics.slice(0, 3)} />
           </SectionBlock>
-          
-          {/* ... remaining sections */}
+
+          {/* 8 beats, in order. Eyebrow = NumberedPhase, title = story heading */}
+          {BEATS.map((beat, i) => (
+            <Fragment key={beat}>
+              <NumberedPhase current={i + 1} total={8} title={BEAT_LABELS[beat]} showProgress={false} />
+              <SectionBlock id={beat} title={caseStudy.storyHeadings?.[beat] ?? BEAT_LABELS[beat]}>
+                {/* render beat content */}
+              </SectionBlock>
+            </Fragment>
+          ))}
         </main>
       </div>
       

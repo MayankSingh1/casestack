@@ -8,7 +8,18 @@ parent: case-study
 
 Conduct a targeted gap-fill interview to capture content missing from extracted materials. Compare against the case-study rubric, using the priorities for the designer's level, and ask one question at a time.
 
-Before asking, read `references/career-levels.md` and `references/ai-portfolio-rules.md`.
+Before asking, read:
+```
+Read: references/career-levels.md
+Read: references/ai-portfolio-rules.md
+Read: references/story-frameworks.md
+Read: references/problem-statement.md
+Read: references/research-depth.md
+Read: references/hiring-lens.md
+Read: references/ai-native-case-study.md   (only if aiLayer.isAIProduct)
+```
+
+**Ask in beat order**: Context → Problem → Research → Insight → Decisions → Solution → Validation → Impact. The first beats decide whether a reviewer keeps reading, so fill those gaps first. Use `target.companyType` to choose vocabulary: JTBD and behavioral composites for big tech and enterprise, personas acceptable for consumer and startup.
 
 **If `meta.designerLevel` is not set, ask the level question from `references/career-levels.md` before anything else.** If `meta.targetLevel` is higher, use the target's priorities. Rules #1, #2, and #5 come from the designer’s answers. Rule #3 is asked only when they say AI supported the work.
 
@@ -53,7 +64,12 @@ For each section, assess completeness. Look up each section's priority for the d
 | Role & ownership | | 0-3 |
 | Constraints faced | | 0-3 |
 | Research methods + findings | | 0-3 |
-| Problem framing / HMW | | 0-3 |
+| Problem statement (U-B-I-B) | | 0-3 |
+| Why now (goal, workflow, gap, success measure) | | 0-3 |
+| Research context (gap, objective, questions) | | 0-3 |
+| Top insights (≤5, each tied to a decision) | | 0-3 |
+| Use cases / flows before screens | | 0-3 |
+| AI layer (only if AI product) | | 0-3 |
 | Process + decisions | | 0-3 |
 | Alternatives & trade-offs | | 0-3 |
 | Validation/testing | | 0-3 |
@@ -113,28 +129,52 @@ Examples to prompt:
 
 If missing or thin, ask:
 
+Start with the **research context** (`references/research-depth.md`):
+- "Before you started, what didn't the team know? Give me the competing explanations you had." → `researchContext.gapHypotheses`
+- "What was the one research objective?" → `researchContext.objective`
+- "In one sentence, in your words: why did you need to research before designing?" → `researchContext.storyLine`
+
 **Q: "What research informed your decisions?"**
 Follow-ups:
-- "What methods did you use? (interviews, surveys, analytics, usability tests)"
-- "How many participants/users?"
-- "What were the 2-3 most important findings?" (Rule #2)
-- "Which finding informed the solution?" (Rule #5)
-- "Do you have any memorable quotes from users?"
+- "What methods did you use, and were the usability tests task-based?"
+- "What were your research questions?"
+- "Who did you talk to, how many, and how were they recruited?"
+- "How did you handle consent and anonymity?"
+- "Do you have any memorable quotes from users?" Never record real participant names.
+
+**Insight distillation** (Rule #2):
+- "If you had to keep only the three to five patterns that mattered, which would they be?" Turn raw findings into insights.
+- For each insight: "Which decision did this lead to?" Insights that led nowhere get cut. Record them in `insights` (maximum five).
+- "Did any number come from analytics or a survey that a qualitative quote explains?" Back numbers with qualitative evidence.
+
+**Use cases before screens**:
+- "What were the two or three key use cases? For each: who, what triggers it, what does success look like?" → `useCases`
 
 **Q: "What surprised you in the research?"**
 - Unexpected findings often make compelling narrative
 
-### Problem Framing (Important)
+### Problem Statement: U-B-I-B Builder (Critical at every level)
 
-If missing, ask:
+Build the problem statement one letter at a time. Ask one question, wait, then the next. See `references/problem-statement.md`.
 
-**Q: "How did you frame the problem you were solving?"**
-Follow-ups:
-- "In one sentence, what problem did you solve?" (Rule #1)
-- "Why did that problem matter to the business or the user?" (Rule #5)
+1. **User**: "Who exactly struggled? Name the segment, e.g. 'first-time admins on teams under 20 people', not 'users'."
+2. **Barrier**: "What stopped them? I'm looking for the cause, not the symptom."
+3. **Impact**: "What happened to them because of it?"
+4. **Business**: "Why did the business care? Cost, churn, adoption, revenue, risk?"
+5. **Evidence**: "What evidence shows this? A number, a count from interviews, tickets, analytics? Where did it come from?"
+
+Then draft the statement with the formula and show it to the designer to confirm.
+
+Type check before moving on:
+- If the draft names only a symptom ("the app is confusing"), go back to **User** and **Barrier**.
+- If it names a solution ("we needed to redesign the dashboard", "add AI"), say: *"A redesign is a solution. What was broken that made a redesign worth doing?"* Then go back to **Barrier**.
+- If there is no evidence (students, concept work), write it as a hypothesis and set `problemStatement.isHypothesis: true`.
+
+Then ask **Why now** (one question): "What was the business trying to achieve, who was using it and in what situation, what gap stood in the way, and what result would show it was solved?" Store it in `whyNow`. The success measure becomes the baseline for Impact.
+
+Optional follow-ups:
 - "Did you create any HMW (How Might We) statements?"
-- "How did you define success upfront?"
-- "What metrics would indicate success?"
+- "Did the problem change after research?" A reframe is a strong story beat.
 
 ### Process & Decisions (Critical)
 
@@ -148,6 +188,12 @@ For each decision:
 - "What trade-offs did you accept?" (Rule #5)
 - "What changed because of this decision?" (Rule #5)
 - "Who did you need to convince?"
+
+Push for **at least two rejected options** per key decision. A decision with no alternatives reads as an assignment, not judgment.
+
+**Q: "What constraint from engineering, data, or legal changed your design, and how did you adapt?"** This proves collaboration. Frame disagreements positively ("we aligned on…").
+
+**Q: "Which parts did you decide, and which were team decisions?"** Use "I" for theirs and "we" for shared.
 
 **Q: "Was there a moment where you changed direction?"**
 - Pivots and iterations show strategic thinking
@@ -204,10 +250,24 @@ Follow-ups:
 - "What skills did you develop?"
 - "What would you tell someone facing a similar challenge?"
 
+### AI Layer (only if AI is part of the product)
+
+Ask this block only when `aiLayer.isAIProduct` is true. It is separate from the AI Support block below, which covers AI *tools* used during the work. See `references/ai-native-case-study.md`.
+
+1. "What kind of AI is it: conversational, agentic, generative, predictive, or something else? Which layer did you design?"
+2. "Why was AI the right tool for this user problem?"
+3. "Walk me through the workflow. Where does the AI act on its own, where does it pause and ask, and where does a person decide?" → `aiLayer.boundary`
+4. "What happens when it's unsure, should refuse, or gets something wrong? How does hand-off to a person work?" → `aiLayer.failureModes`
+5. "How did you help users trust it the right amount?" → `aiLayer.trust`
+6. "How did you know it was good: test cases, rubrics, transcript review, ratings, pilot?" → `aiLayer.evaluation`
+7. "Which responsible-AI concerns applied (privacy, transparency, oversight, fairness), and how did the design handle them?" → `aiLayer.responsibleAI`
+
 ### Level-Specific Questions
 
 **Student / Intern**
 - "Was this a class project, bootcamp brief, internship, or personal project?"
+- "No metrics? What user value would this create, and what impact could you expect? We'll label it as projected."
+- "Can you describe the users' mental model, the key use cases, or where cognitive load was highest?" These show depth without metrics.
 - "What was the brief, and how did you interpret it?"
 - "What feedback did you get from mentors, instructors, or users, and what did you change?"
 - "If you couldn't reach real users, how did you test your ideas?"

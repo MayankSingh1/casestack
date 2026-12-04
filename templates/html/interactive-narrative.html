@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Northline Checkout — Interactive Narrative</title>
+  <!--
+    stylePreset: interactive-narrative
+    Evidence: jesper-landberg-4 shows project-to-project movement on a black field.
+    This track is an original flat scroll, not that 3D carousel. No duration was observed, so motion is proposed and removed under prefers-reduced-motion.
+    Observed colors used: #000000, #fefadb, #41453d. Type fallbacks: Helvetica, Georgia.
+  -->
+  <style>
+    :root {
+      --ink: #000000;
+      --cream: #fefadb;
+      --olive: #41453d;
+      --muted: #c8c4b0;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--ink); color: var(--cream); font-family: Helvetica, Arial, sans-serif; font-size: 16px; line-height: 1.5; }
+    a { color: inherit; }
+    .bar { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; gap: 16px; padding: 16px 24px; background: rgba(0,0,0,.9); }
+    .bar nav { display: flex; gap: 8px; }
+    button { background: transparent; color: var(--cream); border: 1px solid var(--olive); border-radius: 6px; padding: 8px 12px; font: inherit; cursor: pointer; }
+    button[aria-current="true"] { background: var(--cream); color: var(--ink); }
+    button:focus-visible { outline: 2px solid var(--cream); outline-offset: 2px; }
+    .stage { height: 280vh; }
+    .sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; align-items: flex-end; }
+    .track { display: flex; gap: 24px; padding: 0 24px 48px; will-change: transform; }
+    .card { flex: 0 0 min(78vw, 640px); min-height: 62vh; background: #141414; border-radius: 6px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; }
+    .card h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: 55px; line-height: 0.95; margin: 0; letter-spacing: -0.03em; }
+    .kicker { font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .intro { width: min(720px, calc(100% - 48px)); margin: 48px auto 0; }
+    .intro h1 { font-family: Georgia, serif; font-weight: 400; font-size: clamp(40px, 6vw, 70px); line-height: 0.95; margin: 10px 0; }
+    footer { padding: 24px; display: flex; justify-content: space-between; }
+    @media (max-width: 700px) {
+      .card h2 { font-size: 33px; }
+      .bar nav { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .stage { height: auto; }
+      .sticky { position: static; height: auto; overflow: visible; }
+      .track { flex-direction: column; transform: none !important; }
+      .card { flex-basis: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <a href="index.html">Northline</a>
+    <nav aria-label="Phases">
+      <button type="button" data-phase="0">01 Research</button>
+      <button type="button" data-phase="1">02 Decision</button>
+      <button type="button" data-phase="2">03 Solution</button>
+    </nav>
+  </header>
+  <header class="intro">
+    <p class="kicker">Interactive narrative · 4 months · 2024</p>
+    <h1>Checkout completion up 23%.</h1>
+    <p>Northline was losing $18M a year across five steps. I led the redesign to two steps and $4.2M recovered. Scroll the phases, or use the buttons.</p>
+  </header>
+  <div class="stage" data-stage>
+    <div class="sticky">
+      <div class="track" data-track>
+        <article class="card" id="phase-0">
+          <p class="kicker">01 / 03 · Research</p>
+          <h2>The total was hidden at payment.</h2>
+          <p>Twelve interviews in three markets. People left to check a banking app and did not return.</p>
+        </article>
+        <article class="card" id="phase-1">
+          <p class="kicker">02 / 03 · Decision</p>
+          <h2>Smart defaults, not an account wall.</h2>
+          <p>Guest checkout stayed. The trade-off was fewer account upsells. I stopped the account wall after the readout.</p>
+        </article>
+        <article class="card" id="phase-2">
+          <p class="kicker">03 / 03 · Solution</p>
+          <h2>Two steps. The price stays in view.</h2>
+          <p>Completion moved from 62% to 76%. Time to purchase fell from 4.5 minutes to 2.9.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <a href="index.html">All layouts</a>
+    <a href="editorial-longform.html">Detailed layout</a>
+  </footer>
+  <script>
+    (function () {
+      var stage = document.querySelector("[data-stage]");
+      var track = document.querySelector("[data-track]");
+      var buttons = Array.prototype.slice.call(document.querySelectorAll("[data-phase]"));
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      function maxShift() { return Math.max(0, track.scrollWidth - window.innerWidth + 48); }
+      function setPhase(index) {
+        buttons.forEach(function (button, i) { button.setAttribute("aria-current", i === index ? "true" : "false"); });
+      }
+      function progressFromScroll() {
+        var total = stage.offsetHeight - window.innerHeight;
+        var scrolled = Math.min(Math.max(-stage.getBoundingClientRect().top, 0), total);
+        return total > 0 ? scrolled / total : 0;
+      }
+      function paint() {
+        if (reduce) { setPhase(0); return; }
+        var progress = progressFromScroll();
+        track.style.transform = "translateX(" + (-progress * maxShift()) + "px)";
+        setPhase(Math.round(progress * (buttons.length - 1)));
+      }
+      buttons.forEach(function (button) {
+        button.addEventListener("click", function () {
+          var index = Number(button.getAttribute("data-phase"));
+          if (reduce) {
+            document.getElementById("phase-" + index).scrollIntoView({ block: "center" });
+            setPhase(index);
+            return;
+          }
+          var start = stage.offsetTop;
+          var span = stage.offsetHeight - window.innerHeight;
+          window.scrollTo({ top: start + span * (index / (buttons.length - 1)), behavior: "auto" });
+        });
+      });
+      window.addEventListener("scroll", paint, { passive: true });
+      window.addEventListener("resize", paint);
+      paint();
+    })();
+  </script>
+</body>
+</html>

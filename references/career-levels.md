@@ -67,6 +67,8 @@ The section structure is the same for both tracks. Emphasis shifts:
 
 **Impact for this level:** Usability test results, task success in testing, mentor or client feedback, what was learned. Label concept work as concept work.
 
+**No metrics?** Show user value and *projected* impact, clearly labelled as projected. Show depth through the users' mental model, key use cases, and where cognitive load was highest. A problem statement without evidence is written as a hypothesis.
+
 ### Junior (0-2 years)
 
 **Hiring managers look for:** Solid fundamentals and reliable execution. Clear reasoning, good collaboration with engineers and PMs, and growing ownership.
@@ -80,7 +82,7 @@ The section structure is the same for both tracks. Emphasis shifts:
 
 **Do not expect:** Product strategy, org-level influence.
 
-**Impact for this level:** Shipped outcomes, usability results, qualitative feedback. Metrics are a strong bonus.
+**Impact for this level:** Shipped outcomes, usability results, qualitative feedback. Metrics are a strong bonus. Projected impact is fine when labelled.
 
 ### Mid-level (2-5 years)
 
@@ -95,6 +97,8 @@ The section structure is the same for both tracks. Emphasis shifts:
 
 **Do not expect:** Org-wide influence or setting product vision.
 
+**Impact for this level:** Numbers are expected: a baseline, the change, and the timeframe.
+
 ### Senior (5-8 years)
 
 **Hiring managers look for:** Strategic thinking and influence. Framing ambiguous problems, connecting design to business outcomes, aligning stakeholders, and raising the quality of others' work.
@@ -106,6 +110,8 @@ The section structure is the same for both tracks. Emphasis shifts:
 - Trade-offs at product level
 - Mentoring and raising the team's bar
 
+**Depth expected:** Research context and rigor, rejected options for each key decision, and the constraint that shaped the design. When aiming at staff or lead, use the impact-first layout.
+
 ### Lead / Staff / Principal (8+ years)
 
 **Hiring managers look for:** Influence beyond one project. Setting direction, shaping how teams work, building systems and practices, growing other designers, and outcomes across several teams.
@@ -116,6 +122,8 @@ The section structure is the same for both tracks. Emphasis shifts:
 - Leading and growing designers
 - Multi-team or company-level outcomes
 - Hard calls and the reasoning behind them
+
+**Layout:** Impact-first. Headline results go in the hero, above Context. Keep it brief: reviewers want the scope, the call you made, and what changed, not every step.
 
 ## Calibration Table
 

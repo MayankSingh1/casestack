@@ -60,7 +60,12 @@
     "references/career-levels.md",
     "references/ai-portfolio-rules.md",
     "references/writing-rules.md",
-    "references/nda-handling.md"
+    "references/nda-handling.md",
+    "references/story-frameworks.md",
+    "references/problem-statement.md",
+    "references/research-depth.md",
+    "references/ai-native-case-study.md",
+    "references/hiring-lens.md"
   ],
   "platforms": ["cursor", "claude-code", "codex"]
 }

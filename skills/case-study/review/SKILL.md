@@ -127,12 +127,12 @@ Score each section 0-3:
 | Section | Score | Notes |
 |---------|-------|-------|
 | Hero (title, outcome, meta) | /3 | |
-| TL;DR (concise, outcome-first) | /3 | |
+| Overview card / TL;DR (all five CPPPR parts, outcome-first) | /3 | |
 | Context (business problem clear) | /3 | |
 | Role (specific ownership stated) | /3 | |
 | Constraints (real challenges) | /3 | |
-| Research (methods, findings, evidence) | /3 | |
-| Problem framing (HMW, metrics) | /3 | |
+| Research (context, methods, ≤5 insights, evidence) | /3 | |
+| Problem framing (U-B-I-B, why now, metrics) | /3 | |
 | Process (decisions, alternatives, trade-offs) | /3 | |
 | Solution (annotated visuals) | /3 | |
 | Validation (testing, iterations) | /3 | |
@@ -168,6 +168,39 @@ Score each signal against what is expected at the designer's level. A student wi
 | Lead / Staff / Principal | ≥ 17 | ≥ 28 | Influence ≥ 3, Strategy ≥ 2, Impact ≥ 2 |
 
 For concept and academic projects, score Impact on test results, task success, and feedback. Do not mark down for missing business metrics.
+
+### 4b. Hiring-Lens Gates (`references/hiring-lens.md`)
+
+Review the page the way a hiring manager reads it. **Fail at the first pass the case study does not clear**, and fix that before scoring deeper passes.
+
+| Pass | Time | Gate: all must be true |
+|------|------|------------------------|
+| 1. Headline | 0–10 s | Hero names the product, *my* role, and an outcome |
+| 2. Skim | 10–60 s | Overview card has all five CPPPR parts; story headings alone tell the story; a hero screen is visible; research appears within the first five sections |
+| 3. Read | 1–5 min | Each key decision shows ≥2 rejected options and a trade-off; an eng/data/legal constraint shaped the design; "I" vs "we" is clear |
+| 4. Probe | interview | Every number has a baseline, denominator, timeframe, and source; reflection says what you'd change |
+
+#### Content checks
+
+| Check | Pass when |
+|-------|-----------|
+| Problem statement type | U-B-I-B, type `real` (or labelled hypothesis). **Fail** if it names a solution ("redesign the dashboard", "add AI") or only a symptom ("the app is confusing") |
+| Why now | Business goal, user + workflow, current gap, success measure all present |
+| Insights | Three to five, each tied to a decision. More than five = findings dump |
+| Research placement | Inside the first five sections |
+| Use cases | Appear before screens |
+| Key screens | Two to three, annotated. Not a gallery |
+| Impact honesty | Baseline matches `whyNow.successMeasure`; simulated, pilot, projected, or estimated numbers are labelled |
+| AI layer | Only if `aiLayer.isAIProduct`: type, why AI, boundary map, failure modes, trust, evaluation, responsible AI |
+| Target emphasis | Matches `target.companyType` (e.g. big tech: scale and metrics; enterprise: workflows, roles, JTBD; consumer: emotion and retention; startup: speed and ownership) |
+
+#### Red-flag scan
+
+```bash
+grep -inE "ui/ux|ux/ui|findings|output|redesign|persona|conversational ux|chatbot|users loved|leverag|utiliz|synerg|seamless" content/work/[slug].mdx
+```
+
+Each hit must be rewritten or justified (e.g. "persona" is fine for a consumer target). Also flag: process diary (activities with no decisions), happy-path-only AI demo, invisible role, blaming partners, real participant names.
 
 ### 5. AI Portfolio Rules
 
@@ -239,6 +272,21 @@ Level Signal Score: X/21 (bar for this level: Y)
   - Strongest signals: [signals]
   - Weakest signals: [signals]
   - Recommendations: [specific improvements]
+
+Hiring-Lens Gates:
+  pass_1_headline: PASS | FAIL
+  pass_2_skim: PASS | FAIL
+  pass_3_read: PASS | FAIL
+  pass_4_probe: PASS | FAIL
+  first_failed_pass: [none | 1-4]
+  problem_statement_type: real | hypothesis | solution-based | generic
+  insights_count: N (max 5)
+  research_in_first_five: YES | NO
+  key_screens: N (2-3)
+  impact_baseline: YES | NO
+  ai_layer: PASS | FAIL | N/A
+  target_emphasis: [companyType]: PASS | GAPS (list)
+  red_flags: [word: line, ...]
 
 AI Portfolio Rules:
   rule_1_personal_voice: PASS | FAIL
@@ -315,6 +363,9 @@ Before declaring complete:
 - [ ] Level signal score meets the level's threshold
 - [ ] Level's "must hit" scores met
 - [ ] No banned writing phrases
+- [ ] All four hiring-lens passes clear
+- [ ] Problem statement is U-B-I-B (real or labelled hypothesis)
+- [ ] Red-flag scan clean or each hit justified
 - [ ] Rule #1, #2, and #5 pass
 - [ ] Rule #3 passes, or AI was not used
 - [ ] Rule #4 passes (styles, alignment, accurate representation)

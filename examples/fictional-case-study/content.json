@@ -5,30 +5,71 @@
     "oneLiner": "Reduced cart abandonment by 23%, recovering $4.2M in annual revenue",
     "role": "Lead Product Designer",
     "timeline": "4 months (Q2-Q3 2023)",
-    "team": ["Maya Chen (Designer)", "Alex Kim (PM)", "Jordan Lee (Researcher)", "5 Engineers"],
+    "team": [
+      "Maya Chen (Designer)",
+      "Alex Kim (PM)",
+      "Jordan Lee (Researcher)",
+      "5 Engineers"
+    ],
     "teamSize": 9,
-    "platform": ["Web", "Mobile Web"],
+    "platform": [
+      "Web",
+      "Mobile Web"
+    ],
     "company": "Acme Commerce (fictional)",
     "year": 2023,
     "isNDA": false,
     "ndaNote": null
   },
-  
+  "target": {
+    "companyType": "consumer",
+    "roleAim": "Product designer",
+    "standoutSkills": [
+      "Product thinking",
+      "Research",
+      "Craft"
+    ]
+  },
+  "sourceMode": "public",
+  "framing": "8-beat",
   "hero": {
     "title": "Reimagining Checkout for Global Scale",
     "outcome": "Reduced cart abandonment by 23%, recovering $4.2M in annual revenue",
     "heroImage": "/work/acme-checkout/hero.png",
     "heroAlt": "Streamlined 2-step checkout flow showing payment and confirmation screens"
   },
-  
   "tldr": "Acme Commerce's checkout flow was losing $18M annually to abandonment due to a fragmented 5-step process with hidden trust signals. I led a 4-month redesign that consolidated it to 2 steps, added smart defaults for international users, and surfaced trust badges at decision points. The result: 23% higher completion rates and $4.2M in recovered annual revenue.",
-  
+  "overviewCard": {
+    "context": "Acme Commerce (fictional) sells in 40 countries; its checkout was built for US-only buyers four years earlier.",
+    "problem": "38% of shoppers who reach checkout leave before paying, mostly at the payment step, because trust signals sit below the fold and guest checkout is hidden. That cost an estimated $18M a year.",
+    "process": [
+      "Insight: one-time buyers read forced sign-up as a trap, not a convenience",
+      "Merged five steps into two; rejected a single-page form and a progress-bar-only fix",
+      "Moved trust signals next to the pay button; rejected a separate security page"
+    ],
+    "proposal": "A two-step checkout with guest-first entry, locale-aware address fields, and the full total shown before payment.",
+    "result": "Checkout completion rose from 62% to 76% after full launch (trust placement A/B-tested on 50,000 users over 2 weeks); about $4.2M a year recovered (Finance estimate)."
+  },
+  "storyHeadings": {
+    "context": "A US-only checkout was serving 40 countries",
+    "problem": "Shoppers left at payment because they couldn't see why to trust it",
+    "research": "10,000 sessions and 12 interviews showed where and why people left",
+    "insight": "Forced sign-up read as a trap, and hidden totals read as a trick",
+    "decisions": "Two steps, guest first, trust next to the pay button",
+    "solution": "A checkout that adapts to the buyer's country",
+    "validation": "Three test rounds cut task time before any code shipped",
+    "impact": "Completion rose from 62% to 76%"
+  },
   "context": {
     "businessProblem": "Acme Commerce processes $2B in annual transactions across 40 countries. Despite strong brand recognition, conversion from cart to purchase lagged competitors by 15 percentage points. Checkout abandonment cost the company an estimated $18M annually.",
     "background": "The existing checkout flow was built 4 years prior for US-only customers. As Acme expanded internationally, the flow accumulated patches without a coherent redesign. Trust signals were buried, address formats confused international users, and forced account creation drove away one-time buyers.",
-    "stakeholders": ["VP of Product", "Head of Engineering", "International Growth Team", "Customer Support"]
+    "stakeholders": [
+      "VP of Product",
+      "Head of Engineering",
+      "International Growth Team",
+      "Customer Support"
+    ]
   },
-  
   "myRole": {
     "responsibilities": [
       "Owned end-to-end checkout UX across web and mobile",
@@ -40,7 +81,6 @@
     "collaboration": "I worked embedded with the Checkout team (1 PM, 5 engineers, 1 researcher) and coordinated with the International Growth team for localization requirements.",
     "ownership": "I defined the design strategy, success metrics, and prioritization framework. I made final design decisions with input from research and engineering constraints."
   },
-  
   "constraints": [
     "4-month timeline to ship before holiday shopping peak",
     "Must maintain backward compatibility with 3 legacy payment provider APIs",
@@ -48,7 +88,6 @@
     "No dedicated researcher—I conducted guerrilla testing myself",
     "Mobile web conversion critical (62% of traffic, 40% of revenue)"
   ],
-  
   "research": {
     "methods": [
       "Session recordings analysis (10,000 sessions via Fullstory)",
@@ -78,7 +117,79 @@
       }
     ]
   },
-  
+  "problemStatement": {
+    "user": "First-time and international shoppers on mobile",
+    "barrier": "Trust signals hidden below the fold, guest checkout buried, US-only address order",
+    "userImpact": "They hesitate at payment and abandon the cart",
+    "businessImpact": "An estimated $18M a year in lost orders",
+    "evidence": "67% of abandonment happened at the payment step",
+    "evidenceSource": "Session analysis, 10,000 sessions (fictional)",
+    "statement": "67% of mobile shoppers who abandon checkout leave at the payment step, because they can't see trust signals or a guest option, so they don't finish buying and Acme loses an estimated $18M a year.",
+    "type": "real"
+  },
+  "whyNow": {
+    "businessGoal": "Grow international revenue in the Q2 plan",
+    "userWorkflow": "One-time buyers on mobile, finishing a purchase in under five minutes",
+    "currentGap": "Checkout conversion trailed competitors by 15 points",
+    "successMeasure": "Checkout completion rate, baseline 62%"
+  },
+  "researchContext": {
+    "businessContext": "International growth depended on checkout conversion",
+    "userProblem": "Shoppers dropped off late in checkout",
+    "gapHypotheses": [
+      "Price shock from shipping and tax",
+      "Lack of trust at payment",
+      "Form friction for non-US addresses"
+    ],
+    "objective": "Find which step loses the most shoppers and why",
+    "storyLine": "We knew where people left but not why, so I needed evidence before choosing what to change.",
+    "questions": [
+      "Where in checkout do shoppers leave?",
+      "What are they unsure about at that moment?",
+      "How do non-US shoppers enter addresses?"
+    ],
+    "protocol": "Session analysis first, then 45-minute remote interviews and unmoderated task-based tests",
+    "sample": "12 interview participants across US, UK, Germany; 45 test participants; recruited from recent abandoners"
+  },
+  "insights": [
+    {
+      "insight": "One-time buyers read forced sign-up as a trap",
+      "evidence": "34% of abandoners cited account creation; P7 quote",
+      "ledTo": "Guest-first entry"
+    },
+    {
+      "insight": "Trust has to be visible at the moment of paying, not elsewhere",
+      "evidence": "80% of mobile users never scrolled to the security badges",
+      "ledTo": "Trust signals beside the pay button"
+    },
+    {
+      "insight": "Non-US shoppers stall on address order, not on typing",
+      "evidence": "40% longer address entry outside the US",
+      "ledTo": "Locale-aware address fields"
+    },
+    {
+      "insight": "An unclear total feels like a trick at the last step",
+      "evidence": "P12 quote; hesitation at confirmation in recordings",
+      "ledTo": "Full total shown before payment"
+    }
+  ],
+  "useCases": [
+    {
+      "actor": "First-time mobile shopper",
+      "trigger": "Taps Checkout on a single item",
+      "goal": "Pay without making an account",
+      "success": "Order placed in under 3 minutes"
+    },
+    {
+      "actor": "Shopper in Germany",
+      "trigger": "Reaches the address step",
+      "goal": "Enter an address in local order",
+      "success": "No field errors on first try"
+    }
+  ],
+  "aiLayer": {
+    "isAIProduct": false
+  },
   "problemFraming": {
     "hmw": [
       "How might we surface trust signals at key decision points?",
@@ -103,7 +214,6 @@
       }
     ]
   },
-  
   "process": [
     {
       "phase": "Discovery & Framing",
@@ -111,12 +221,17 @@
       "decisions": [
         {
           "decision": "Focus on mobile-first redesign",
-          "alternatives": ["Desktop-first with mobile adaptation", "Parity across devices from start"],
+          "alternatives": [
+            "Desktop-first with mobile adaptation",
+            "Parity across devices from start"
+          ],
           "tradeoffs": "Mobile-first meant desktop would inherit some touch-optimized patterns, but data showed mobile was the critical conversion gap.",
           "rationale": "62% of traffic was mobile but conversion was 15pp lower than desktop. Fixing mobile had highest ROI."
         }
       ],
-      "visuals": ["/work/acme-checkout/discovery-journey-map.png"]
+      "visuals": [
+        "/work/acme-checkout/discovery-journey-map.png"
+      ]
     },
     {
       "phase": "Ideation & Exploration",
@@ -124,18 +239,26 @@
       "decisions": [
         {
           "decision": "Hybrid checkout (collapsible sections)",
-          "alternatives": ["Single-page (all fields visible)", "Multi-step wizard (one section per screen)"],
+          "alternatives": [
+            "Single-page (all fields visible)",
+            "Multi-step wizard (one section per screen)"
+          ],
           "tradeoffs": "More complex to build (+2 weeks engineering), but accommodated both scanning and stepping behaviors.",
           "rationale": "User testing showed 40% of users prefer to scan all information, 60% prefer to focus on one section. Hybrid served both without forcing a choice."
         },
         {
           "decision": "Guest checkout as default state",
-          "alternatives": ["Sign-in prompt first", "Side-by-side guest/account options"],
+          "alternatives": [
+            "Sign-in prompt first",
+            "Side-by-side guest/account options"
+          ],
           "tradeoffs": "Potential reduction in account creation, but account team agreed conversion was priority.",
           "rationale": "34% of abandoned carts cited forced account creation. Defaulting to guest removed friction; users who wanted accounts could still opt in."
         }
       ],
-      "visuals": ["/work/acme-checkout/exploration-wireframes.png"]
+      "visuals": [
+        "/work/acme-checkout/exploration-wireframes.png"
+      ]
     },
     {
       "phase": "Design & Iteration",
@@ -143,21 +266,28 @@
       "decisions": [
         {
           "decision": "Sticky order summary with running total",
-          "alternatives": ["Summary at bottom only", "Expandable drawer"],
+          "alternatives": [
+            "Summary at bottom only",
+            "Expandable drawer"
+          ],
           "tradeoffs": "Takes vertical space on mobile, but testing showed users valued constant cost visibility.",
           "rationale": "Users abandoned when unsure of total. Sticky summary with shipping estimate reduced uncertainty at every step."
         },
         {
           "decision": "Smart address lookup with market-specific field ordering",
-          "alternatives": ["Standard US field order for all", "Completely custom forms per market"],
+          "alternatives": [
+            "Standard US field order for all",
+            "Completely custom forms per market"
+          ],
           "tradeoffs": "Required integration with address validation API and conditional logic, adding 1 week to timeline.",
           "rationale": "International users struggled with US-centric forms. Smart lookup reduced fields from 7 to 2 and ordered remaining fields by market convention."
         }
       ],
-      "visuals": ["/work/acme-checkout/design-high-fidelity.png"]
+      "visuals": [
+        "/work/acme-checkout/design-high-fidelity.png"
+      ]
     }
   ],
-  
   "solution": {
     "overview": "A streamlined 2-step checkout flow with smart defaults, prominent trust signals, and seamless international support. Guest checkout is default, with one-click account creation at confirmation.",
     "features": [
@@ -187,7 +317,6 @@
       }
     ]
   },
-  
   "validation": {
     "testing": [
       "Moderated usability testing (12 participants) on prototype",
@@ -206,7 +335,6 @@
       "Support tickets dropped 18% in first month after launch"
     ]
   },
-  
   "impact": {
     "metrics": [
       {
@@ -245,7 +373,6 @@
       "Received 4.8/5 in post-launch user survey (up from 3.9)"
     ]
   },
-  
   "reflection": {
     "learnings": [
       "Localization should start day 1, not be retrofitted—we burned 2 weeks fixing field ordering issues that could have been avoided",
@@ -258,23 +385,53 @@
       "Document design decisions in real-time—reconstructing rationale for this case study was harder than it should have been"
     ]
   },
-  
   "nextSteps": [
     "One-click reorder for returning customers (in progress)",
     "Apple Pay / Google Pay integration",
     "Saved payment methods for logged-in users"
   ],
-  
   "assets": {
     "images": [
-      { "path": "/work/acme-checkout/hero.png", "alt": "Final checkout flow overview", "caption": null },
-      { "path": "/work/acme-checkout/discovery-journey-map.png", "alt": "User journey map highlighting pain points", "caption": "Journey map from discovery phase" },
-      { "path": "/work/acme-checkout/exploration-wireframes.png", "alt": "Wireframe exploration of 3 checkout structures", "caption": "Exploring single-page, wizard, and hybrid approaches" },
-      { "path": "/work/acme-checkout/design-high-fidelity.png", "alt": "High-fidelity designs of the hybrid checkout", "caption": null },
-      { "path": "/work/acme-checkout/solution-trust-badges.png", "alt": "Trust badges positioned above fold on mobile", "caption": null },
-      { "path": "/work/acme-checkout/solution-address.png", "alt": "Smart address lookup with locale-aware fields", "caption": null },
-      { "path": "/work/acme-checkout/solution-guest.png", "alt": "Guest checkout as the default option", "caption": null },
-      { "path": "/work/acme-checkout/solution-summary.png", "alt": "Sticky order summary with running total", "caption": null }
+      {
+        "path": "/work/acme-checkout/hero.png",
+        "alt": "Final checkout flow overview",
+        "caption": null
+      },
+      {
+        "path": "/work/acme-checkout/discovery-journey-map.png",
+        "alt": "User journey map highlighting pain points",
+        "caption": "Journey map from discovery phase"
+      },
+      {
+        "path": "/work/acme-checkout/exploration-wireframes.png",
+        "alt": "Wireframe exploration of 3 checkout structures",
+        "caption": "Exploring single-page, wizard, and hybrid approaches"
+      },
+      {
+        "path": "/work/acme-checkout/design-high-fidelity.png",
+        "alt": "High-fidelity designs of the hybrid checkout",
+        "caption": null
+      },
+      {
+        "path": "/work/acme-checkout/solution-trust-badges.png",
+        "alt": "Trust badges positioned above fold on mobile",
+        "caption": null
+      },
+      {
+        "path": "/work/acme-checkout/solution-address.png",
+        "alt": "Smart address lookup with locale-aware fields",
+        "caption": null
+      },
+      {
+        "path": "/work/acme-checkout/solution-guest.png",
+        "alt": "Guest checkout as the default option",
+        "caption": null
+      },
+      {
+        "path": "/work/acme-checkout/solution-summary.png",
+        "alt": "Sticky order summary with running total",
+        "caption": null
+      }
     ],
     "videos": []
   }

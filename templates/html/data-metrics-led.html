@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Northline Checkout — Metrics</title>
+  <!--
+    stylePreset: data-metrics-led
+    No metrics-site motion census was captured. Bar growth is a proposed reveal, not an observed duration.
+    Colors are the observed set: #212121, #fefadb, #41453d.
+  -->
+  <style>
+    :root { --ink: #212121; --cream: #fefadb; --olive: #41453d; --line: #3a3a3a; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--ink); color: var(--cream); font-family: Helvetica, Arial, sans-serif; font-size: 16px; }
+    a { color: var(--cream); }
+    main { width: min(960px, calc(100% - 48px)); margin: 0 auto; padding: 48px 0 80px; }
+    h1 { font-family: Georgia, serif; font-weight: 400; font-size: clamp(33px, 5vw, 55px); line-height: 1; letter-spacing: -0.03em; }
+    .board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 24px 0; }
+    .tile { border: 1px solid var(--line); border-radius: 6px; padding: 16px; }
+    .tile b { display: block; font-size: 24px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 12px 8px; border-bottom: 1px solid var(--line); }
+    th { font-size: 14px; font-weight: 500; color: #c8c4b0; }
+    .bar-row { display: grid; grid-template-columns: 120px 1fr 48px; gap: 12px; align-items: center; margin: 12px 0; }
+    .track { height: 10px; background: #333; border-radius: 6px; overflow: hidden; }
+    .fill { height: 100%; width: 0; background: var(--cream); }
+    @media (prefers-reduced-motion: no-preference) {
+      .fill { transition: width 600ms linear; }
+    }
+    @media (max-width: 800px) {
+      .board { grid-template-columns: 1fr 1fr; }
+      .bar-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p><a href="index.html">All layouts</a> · 8 weeks before vs 8 weeks after</p>
+    <h1>Checkout metrics after two steps.</h1>
+    <div class="board">
+      <div class="tile"><b>62 → 76%</b>Completion</div>
+      <div class="tile"><b>−35%</b>Time to purchase</div>
+      <div class="tile"><b>−18%</b>Payment tickets</div>
+      <div class="tile"><b>$4.2M</b>Recovered revenue</div>
+    </div>
+    <table>
+      <thead><tr><th>Metric</th><th>Before</th><th>After</th><th>Change</th></tr></thead>
+      <tbody>
+        <tr><td>Completion</td><td>62%</td><td>76%</td><td>+23%</td></tr>
+        <tr><td>Time to purchase</td><td>4.5 min</td><td>2.9 min</td><td>−35%</td></tr>
+        <tr><td>Tickets</td><td>850 / mo</td><td>697 / mo</td><td>−18%</td></tr>
+        <tr><td>Steps</td><td>5</td><td>2</td><td>−3</td></tr>
+      </tbody>
+    </table>
+    <h2>Where people left, before the redesign</h2>
+    <div class="bar-row"><span>Address</span><div class="track"><div class="fill" data-bar="28%"></div></div><span>28%</span></div>
+    <div class="bar-row"><span>Shipping</span><div class="track"><div class="fill" data-bar="17%"></div></div><span>17%</span></div>
+    <div class="bar-row"><span>Payment</span><div class="track"><div class="fill" data-bar="55%"></div></div><span>55%</span></div>
+    <p>Payment held more than half of the drop-off. Revenue excludes returns. The bar motion is proposed. No reference duration was measured.</p>
+  </main>
+  <script>
+    (function () {
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var fills = document.querySelectorAll("[data-bar]");
+      function show(el) { el.style.width = el.getAttribute("data-bar"); }
+      if (reduce || !("IntersectionObserver" in window)) {
+        fills.forEach(show);
+        return;
+      }
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) show(entry.target);
+        });
+      }, { threshold: 0.6 });
+      fills.forEach(function (el) { observer.observe(el); });
+    })();
+  </script>
+</body>
+</html>

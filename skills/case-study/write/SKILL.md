@@ -30,8 +30,14 @@ For concept or academic projects (`meta.projectType` is `concept` or `academic`)
 
 ## Output
 
-- Full case study narrative (MDX or structured JSON)
-- Ready for page generation
+Two artifacts that tell **one story at two lengths** (`references/story-frameworks.md`):
+
+1. **Overview card (CPPPR)**: Context, Problem, Process, Proposal, Result. Scannable in one minute. Stored in `overviewCard` and rendered first.
+2. **Long-form article (8 beats)**: Context → Problem → Research → Insight → Decisions → Solution → Validation → Impact. Every beat gets a **story heading** (`storyHeadings`).
+
+If `framing` is `hire`, `jtbd`, or `story-arc`, use that framing's section names in the article but keep the 8-beat keys in the content model so review and page generation still work.
+
+Both are ready for page generation.
 
 ## Writing Process
 
@@ -40,8 +46,13 @@ For concept or academic projects (`meta.projectType` is `concept` or `academic`)
 Before writing, read:
 ```
 Read: references/career-levels.md
+Read: references/story-frameworks.md
+Read: references/problem-statement.md
+Read: references/research-depth.md
+Read: references/hiring-lens.md
 Read: references/writing-rules.md
 Read: references/ai-portfolio-rules.md
+Read: references/ai-native-case-study.md   (only if aiLayer.isAIProduct)
 Read: skills/case-study/architecture/SKILL.md
 ```
 
@@ -50,13 +61,55 @@ Read: skills/case-study/architecture/SKILL.md
 Confirm you have:
 - [ ] Project title and one-liner
 - [ ] Role and team context
-- [ ] Clear problem statement
-- [ ] At least one research method/finding
+- [ ] U-B-I-B problem statement of type `real` (or a labelled hypothesis)
+- [ ] Why now: business goal, user and workflow, current gap, success measure
+- [ ] Research context (gap, objective) and at least one research method
+- [ ] Three to five insights, each tied to a decision
+- [ ] At least one key decision with two or more rejected options
 - [ ] Key design decisions with rationale
 - [ ] Outcome metrics (or qualitative impact)
 - [ ] Reflection/learnings
 
-### 3. Section-by-Section Generation
+### 3a. Overview Card (write this first)
+
+```mdx
+<SectionBlock id="overview" title="[One-line promise, e.g. 'Sellers now publish 1 in 2 listings they start']">
+
+**Context:** [1–2 sentences: business, product, stage, team, scale]
+
+**Problem:** [the U-B-I-B statement from problemStatement.statement]
+
+**Process:**
+- [Key insight]
+- [Decision 1, and what was rejected]
+- [Decision 2, and what was rejected]
+
+**Proposal:** [what was built and why this shape] + one hero `<ImageWithCaption>`
+
+**Result:** `<MetricCallout>` with 1–3 metrics or a clear effect, honestly labelled
+</SectionBlock>
+```
+
+The card replaces a loose TL;DR. Keep `tldr` as a plain-text version of the card for recruiter PDFs.
+
+**Impact-first variant**: when `designerLevel` is `lead`, or `senior` with a staff/lead `targetLevel`, put two or three headline results in the hero above Context.
+
+### 3b. Story Headings
+
+For each beat, write a heading that states what happened. Put the beat name above it as a small eyebrow label:
+
+```mdx
+<NumberedPhase current={2} total={8} title="Problem" showProgress={false} />
+<SectionBlock id="problem" title="First-time sellers abandon listings at the pricing step">
+  …
+</SectionBlock>
+```
+
+Test: read only the headings in order. Do they tell the whole story? If not, rewrite them.
+
+### 3c. Beat-by-Beat Generation
+
+The sections below map onto the beats: Hero and TL;DR → card; Context and Role → beat 1; Problem Framing → beat 2; Research → beats 3–4; Process and Decisions → beat 5; Solution → beat 6; Validation → beat 7; Impact and Reflection → beat 8. Use cases and flows sit between Insight and Solution, before any screens. When the product uses AI, add the AI layer (boundary map, failure handling, trust, evaluation) inside Decisions and Solution.
 
 #### Hero Section
 
@@ -198,6 +251,16 @@ Show iteration:
 
 #### Impact & Outcomes
 
+**Impact honesty** (every level):
+- State the **baseline**. It should match the success measure in `whyNow`.
+- Define the **metric**, the **denominator** (n), and the **timeframe**.
+- Mention other explanations when the result may not be fully caused by the design.
+- Label **simulated**, **pilot**, **projected**, or **estimated** numbers as such. Never present a prototype test as a live-product result.
+- Avoid causal wording you can't support ("33% faster because of my design").
+- Students and juniors without metrics: give user value and *projected* impact, clearly labelled, plus test results and feedback.
+
+End beat 8 with **what's next**: short- and long-term goals or a North Star metric.
+
 Format metrics prominently:
 
 ```mdx
@@ -274,7 +337,15 @@ Before finalizing, verify:
 - [ ] No hollow phrases ("streamlined the experience")
 
 #### Completeness
-- [ ] All 12 sections present (or intentionally omitted with reason)
+- [ ] Overview card present (all five CPPPR parts)
+- [ ] All 8 beats present, each with a story heading
+- [ ] Problem statement is U-B-I-B, with no solution words
+- [ ] Research appears within the first five sections
+- [ ] Insights are five or fewer
+- [ ] Use cases or flows appear before screens
+- [ ] Two to three key screens, annotated
+- [ ] AI layer covered if `aiLayer.isAIProduct`
+- [ ] No red-flag words from `references/hiring-lens.md` (or each one is justified)
 - [ ] Visuals referenced for solution section
 - [ ] Alt text prompts generated for images
 - [ ] NDA compliance noted if applicable
@@ -317,15 +388,23 @@ heroImage: /work/checkout/hero.png
 heroAlt: Checkout flow showing streamlined 2-step process
 ---
 
-## TL;DR
+<SectionBlock id="overview" title="[Card promise]">[CPPPR card]</SectionBlock>
+
+<NumberedPhase current={1} total={8} title="Context" showProgress={false} />
+<SectionBlock id="context" title="[Story heading]">
 
 [Generated content]
 
-## Context & Business Problem
+</SectionBlock>
 
-[Generated content]
+<NumberedPhase current={2} total={8} title="Problem" showProgress={false} />
+<SectionBlock id="problem" title="[Story heading]">
 
-[... remaining sections ...]
+[U-B-I-B statement + why now]
+
+</SectionBlock>
+
+[... beats 03–08 ...]
 ```
 
 ### 7. Handling Unknowns

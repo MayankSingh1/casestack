@@ -217,6 +217,7 @@ What hiring managers look for. A student is not expected to score 3 on Strategy 
 - Under 80 words
 - Problem → approach → outcome structure
 - Lead with impact
+- Best as a CPPPR overview card: Context, Problem, Process, Proposal, Result (`references/story-frameworks.md`). A 3 needs all five parts.
 
 ### Context & Business Problem (0-3 points)
 
@@ -266,23 +267,30 @@ What hiring managers look for. A student is not expected to score 3 on Strategy 
 | 0 | No research mentioned |
 | 1 | Methods listed, thin findings |
 | 2 | Methods + findings + some evidence |
-| 3 | Rigorous research, findings with quotes/data |
+| 3 | Research context (gap, objective), method and sample, 3-5 insights each tied to a decision |
 
 **Must include:**
-- Methods used
-- Key findings (3-5)
-- Evidence (quotes, numbers)
+- Research context: what the team didn't know and the objective
+- Methods used, with sample and recruiting
+- Top insights (3-5, not a findings dump), each tied to a decision
+- Evidence (quotes, numbers), with qualitative evidence backing every number
+
+See `references/research-depth.md`. More than five "insights" caps this section at 2.
 
 ### Problem Framing (0-3 points)
 
 | Score | Criteria |
 |-------|----------|
 | 0 | Missing |
-| 1 | Brief problem statement |
-| 2 | Reframed problem, success criteria |
-| 3 | HMWs, clear metrics, upfront targets |
+| 1 | Brief problem statement, or one that names a solution ("redesign X") |
+| 2 | U-B-I-B statement (User, Barrier, Impact, Business) with success criteria |
+| 3 | U-B-I-B with evidence and source, why now, clear metrics, upfront targets |
+
+A problem statement that prescribes a solution or names only a symptom scores 1 at most. See `references/problem-statement.md`.
 
 **Should include:**
+- U-B-I-B problem statement with evidence
+- Why now: business goal, user and workflow, current gap, success measure
 - Reframed problem statement
 - How Might We questions
 - Success metrics with targets
@@ -473,6 +481,18 @@ Always check the level thresholds above before calling a score weak.
 
 ---
 
+## Hiring-Lens Gates
+
+Before scoring, read the page in four passes (`references/hiring-lens.md`): **headline** (0–10 s), **skim** (10–60 s), **read** (1–5 min), **probe** (interview). A case study that fails the headline or skim pass is "Needs work" regardless of its points: most reviewers never reach the later sections.
+
+**Red-flag deductions** (applied to the section total, minimum 0):
+- −2 Problem statement prescribes a solution ("redesign", "add AI")
+- −2 Research appears after the fifth section
+- −1 More than five insights, or findings with no decisions
+- −1 Metric with no baseline, denominator, or timeframe
+- −1 AI product with no boundary, failure handling, or evaluation
+- −1 Each unjustified banned or risky word from `references/hiring-lens.md` (max −3)
+
 ## Red Flags (Immediate Concerns)
 
 - **No metrics** (mid-level and above): Even relative ones matter. For students and juniors, missing test results or feedback is the red flag instead
@@ -485,3 +505,7 @@ Always check the level thresholds above before calling a score weak.
 - **Static, unengaging presentation**: No scroll interactions or visual polish
 - **Ignores reduced motion**: Animations don't respect accessibility preferences
 - **Broken on mobile**: Desktop-only layout
+- **"We added AI"**: AI as a feature with no human-AI boundary, failure design, or evaluation
+- **Happy-path-only AI demo**: No uncertainty, refusal, or hand-off states shown
+- **Invisible role**: Can't tell what *you* decided
+- **Blaming partners**: Engineering or PM framed as the obstacle

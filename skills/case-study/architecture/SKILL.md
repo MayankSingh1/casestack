@@ -11,6 +11,31 @@ This reference document explains each section of a portfolio case study, what hi
 
 Each section has a **Level signal** line. It shows what a strong junior case study does and what a strong senior-and-above case study does.
 
+## The 8 Beats (how sections are ordered)
+
+A case study is a story of **decisions and consequences**, not a list of activities. It ships as one story at two lengths: a CPPPR overview card and an 8-beat article (`references/story-frameworks.md`). The 13 sections below are **supporting blocks** inside the beats:
+
+| Beat | Supporting blocks (sections below) | Must answer |
+|------|------------------------------------|-------------|
+| Overview card | 1 Hero, 2 TL;DR | Context, Problem, Process, Proposal, Result in one minute |
+| 1 Context | 3 Context, 4 Role, 5 Constraints | What product, what stage, what was *my* part? |
+| 2 Problem | 7 Problem framing (U-B-I-B + why now) | Who struggles, what blocks them, why the business cares |
+| 3 Research | 6 Research (context, method, sample) | What didn't we know, and how did we find out? |
+| 4 Insight | 6 Research (top ≤5 insights), use cases | What did we learn that changed the plan? |
+| 5 Decisions | 8 Process & decisions, AI boundary map | What did I choose, what did I reject, why? |
+| 6 Solution | 9 Solution walkthrough (2–3 key screens) | What shipped, and how does it work? |
+| 7 Validation | 10 Validation | How did we know it worked before launch? |
+| 8 Impact | 11 Impact, 12 Reflection, 13 Next steps | What changed, against what baseline, and what's next? |
+
+Rules that apply across beats:
+- **Research appears within the first five sections.** A reviewer who skims should see it.
+- **Use cases and flows come before screens.**
+- **Story headings**: each beat's heading states what happened ("Two-step checkout replaced a five-step flow"), not just "Prototype".
+- **Show the real path**: pivots, dead ends, and disagreements framed as alignment.
+- **One problem, one end-to-end workflow.** Two or three tight case studies beat six loose ones.
+- **AI products** add an AI layer inside Decisions and Solution (`references/ai-native-case-study.md`).
+- **Lead, or senior aiming at staff**: impact-first. Put headline results in the hero above Context.
+
 ---
 
 ## Section-by-Section Guide
@@ -195,9 +220,11 @@ Key Findings:
 
 ### 7. Problem Framing / HMW / Success Metrics
 
-**Purpose**: Show strategic thinking—how did you define the problem?
+**Purpose**: Show strategic thinking—how did you define the problem? This is beat 2 and the most important block. Place it before research in the article; this guide keeps the old numbering.
 
 **Components**:
+- U-B-I-B problem statement: User, Barrier, Impact, Business, with evidence (`references/problem-statement.md`). "Redesign" is a solution, not a problem.
+- Why now: business goal, user and workflow, current gap, success measure
 - Reframed problem statement
 - How Might We questions
 - Success metrics (leading and lagging)
@@ -458,7 +485,7 @@ Full rubric: `references/case-study-rubric.md`. Thresholds per level: `reference
 | Section | Present | Strong | Score |
 |---------|---------|--------|-------|
 | Hero with outcome | ☐ | ☐ | /3 |
-| TL;DR | ☐ | ☐ | /3 |
+| Overview card / TL;DR (CPPPR) | ☐ | ☐ | /3 |
 | Context & problem | ☐ | ☐ | /3 |
 | Role & collaboration | ☐ | ☐ | /3 |
 | Constraints | ☐ | ☐ | /3 |
@@ -513,3 +540,7 @@ See: `references/ai-portfolio-rules.md` for the five rules on using AI in a UX p
 6. **Chronological process dump**: Focus on decisions, not timeline
 7. **No research**: Even informal research counts
 8. **Skipping reflection**: This shows maturity
+9. **Findings dump**: Twenty findings instead of three to five insights tied to decisions
+10. **Research buried late**: Research on section 13 reads as an afterthought
+11. **"We added AI"**: No boundary, failure handling, or evaluation (`references/ai-native-case-study.md`)
+12. **Generic headings**: "Research", "Wireframes", "Prototype" tell nothing; use story headings

@@ -87,7 +87,12 @@ const references = [
   'references/career-levels.md',
   'references/ai-portfolio-rules.md',
   'references/writing-rules.md',
-  'references/nda-handling.md'
+  'references/nda-handling.md',
+  'references/story-frameworks.md',
+  'references/problem-statement.md',
+  'references/research-depth.md',
+  'references/ai-native-case-study.md',
+  'references/hiring-lens.md'
 ];
 
 for (const ref of references) {
@@ -232,6 +237,24 @@ if (exampleContent) {
   
   check('metrics have before/after (impact clarity)', 
     exampleContent.impact?.metrics?.some(m => m.before !== null || m.after !== null));
+
+  // Optional v1.2 fields: checked only when present
+  const ps = exampleContent.problemStatement;
+  if (ps) {
+    check('problemStatement has U-B-I-B fields',
+      ['user', 'barrier', 'userImpact', 'businessImpact', 'statement'].every(k => !!ps[k]));
+    check(`problemStatement.type valid (${ps.type})`,
+      ['generic', 'solution-based', 'real'].includes(ps.type));
+  }
+  if (exampleContent.insights) {
+    check(`insights ≤ 5 (${exampleContent.insights.length})`,
+      Array.isArray(exampleContent.insights) && exampleContent.insights.length <= 5);
+  }
+  const card = exampleContent.overviewCard;
+  if (card) {
+    check('overviewCard has all five CPPPR parts',
+      !!card.context && !!card.problem && Array.isArray(card.process) && card.process.length > 0 && !!card.proposal && !!card.result);
+  }
 } else {
   check('Example content.json is valid JSON', false);
 }

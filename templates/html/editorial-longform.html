@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Northline Checkout — Detailed editorial</title>
+  <!--
+    stylePreset: editorial-longform
+    Evidence: kaatdm.com band 0 is a 904px cream overlay; the page scrolls as a document and closes in a cream footer.
+    Tokens observed there: #41453d (544), #fefadb (229), #212121 (22), 16px sans, 55px serif.
+    Commercial font names were observed with Georgia and Helvetica fallbacks. Those fallbacks are what this page uses.
+    No motion duration was observed.
+  -->
+  <style>
+    :root { --olive: #41453d; --cream: #fefadb; --ink: #212121; --paper: #f4f1e5; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: Helvetica, Arial, sans-serif; font-size: 16px; line-height: 1.6; }
+    .progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; background: var(--olive); transform: scaleX(0); transform-origin: 0 50%; }
+    .opener { min-height: 100vh; background: var(--olive); color: var(--cream); display: flex; flex-direction: column; justify-content: flex-end; padding: 60px 24px; }
+    .opener h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: clamp(40px, 7vw, 55px); line-height: 1.05; max-width: 16ch; margin: 16px 0; }
+    .kicker { font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; }
+    article { width: min(40rem, calc(100% - 48px)); margin: 0 auto; padding: 60px 0 96px; }
+    h2 { font-family: Georgia, serif; font-weight: 400; font-size: 33px; margin: 48px 0 12px; }
+    blockquote { margin: 32px 0; padding-left: 16px; border-left: 2px solid var(--olive); font-family: Georgia, serif; font-size: 24px; line-height: 1.35; }
+    .figure { background: var(--cream); border-radius: 6px; padding: 24px; margin: 32px 0; }
+    .row { height: 12px; background: #e7e2cf; border-radius: 2px; margin-bottom: 10px; }
+    .short { width: 62%; }
+    .pay { width: 40%; height: 36px; background: var(--ink); margin-top: 16px; }
+    figcaption { font-size: 14px; margin-top: 10px; }
+    a { color: var(--olive); }
+  </style>
+</head>
+<body>
+  <div class="progress" data-progress aria-hidden="true"></div>
+  <header class="opener">
+    <p class="kicker"><a href="index.html" style="color:inherit">All layouts</a> · 12 min read</p>
+    <h1>The form was not the problem. The missing total was.</h1>
+    <p>Maya Chen, lead product designer · Q2–Q3 2024</p>
+  </header>
+  <article>
+    <p>Northline’s checkout was losing $18 million a year. Five steps stood between a full cart and a paid order. I owned the experience with one researcher, five engineers, and a product manager. The holiday freeze was fourteen weeks out.</p>
+    <h2>What the interviews changed</h2>
+    <p>We spoke with twelve buyers in Germany, Japan, and the United States, then watched forty session replays. People reached payment, did not see a total in their currency, and left.</p>
+    <blockquote>“I thought the shipping had doubled. I went to check, and then I just closed it.”</blockquote>
+    <figure class="figure">
+      <div class="row"></div>
+      <div class="row short"></div>
+      <div class="row"></div>
+      <div class="row pay"></div>
+      <figcaption>The old flow asked for payment before the buyer could see the total in their currency.</figcaption>
+    </figure>
+    <h2>The decision, and what we gave up</h2>
+    <p>We kept guest checkout and filled country, currency, and shipping from the session. Account creation fell. Saved addresses mattered less than a first order that completed. I made that call. Engineering had already scoped the account wall. We stopped it.</p>
+    <h2>What changed</h2>
+    <p>Completion moved from 62% to 76%. Time to purchase fell from 4.5 minutes to 2.9. Finance put recovered revenue at $4.2 million a year, excluding returns. I would instrument the currency toggle in week one. The writing here is mine. The interviews and the revenue figure came from the researcher and finance.</p>
+  </article>
+  <script>
+    (function () {
+      var bar = document.querySelector("[data-progress]");
+      function paint() {
+        var height = document.documentElement.scrollHeight - window.innerHeight;
+        var progress = height > 0 ? window.scrollY / height : 0;
+        bar.style.transform = "scaleX(" + progress + ")";
+      }
+      window.addEventListener("scroll", paint, { passive: true });
+      paint();
+    })();
+  </script>
+</body>
+</html>

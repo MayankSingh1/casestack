@@ -51,6 +51,42 @@
       "name": "case-study/review",
       "path": "skills/case-study/review/SKILL.md",
       "description": "Score case study against the rubric for the designer's level and verify build/accessibility."
+    },
+    {
+      "name": "awwwards-setup",
+      "path": "skills/awwwards-setup/SKILL.md",
+      "description": "Awwwards onboarding, then interactive or detailed case studies grounded in award-winning references.",
+      "triggers": ["awwwards", "awwwards-setup", "interactive case study", "detailed case study"]
+    },
+    {
+      "name": "awwwards-atlas",
+      "path": "skills/awwwards-atlas/SKILL.md",
+      "description": "Section-level evidence search. Requires AWWWARDS_MCP_ATLAS=1."
+    },
+    {
+      "name": "awwwards-design-md",
+      "path": "skills/awwwards-design-md/SKILL.md",
+      "description": "Cited DESIGN.md from one public page."
+    },
+    {
+      "name": "awwwards-inspiration",
+      "path": "skills/awwwards-inspiration/SKILL.md",
+      "description": "Search award-winning references before building a case study layout."
+    },
+    {
+      "name": "awwwards-doctor",
+      "path": "skills/awwwards-doctor/SKILL.md",
+      "description": "Diagnose the Awwwards MCP toolchain without deleting the cache."
+    },
+    {
+      "name": "awwwards-motion-study",
+      "path": "skills/awwwards-motion-study/SKILL.md",
+      "description": "Study motion from evidence before writing animation."
+    },
+    {
+      "name": "awwwards-section-loop",
+      "path": "skills/awwwards-section-loop/SKILL.md",
+      "description": "Build a case study section by section and lock each one."
     }
   ],
   "templates": {
@@ -65,6 +101,11 @@
     "references/ai-portfolio-rules.md",
     "references/writing-rules.md",
     "references/nda-handling.md",
+    "references/story-frameworks.md",
+    "references/problem-statement.md",
+    "references/research-depth.md",
+    "references/ai-native-case-study.md",
+    "references/hiring-lens.md",
     "research/case-study-patterns.md"
   ],
   "platforms": ["cursor", "claude-code", "codex"]

@@ -20,6 +20,21 @@ heroImage: /work/acme-checkout/hero.png
 heroAlt: Streamlined 2-step checkout flow showing payment and confirmation screens
 ---
 
+## Overview
+
+**Context:** Acme Commerce (fictional) sells in 40 countries, but its checkout was built for US-only buyers four years earlier.
+
+**Problem:** 67% of mobile shoppers who abandon checkout leave at the payment step, because they can't see trust signals or a guest option, so they don't finish buying and Acme loses an estimated $18M a year.
+
+**Process:**
+- Insight: one-time buyers read forced sign-up as a trap, not a convenience
+- Merged five steps into two; rejected a single-page form and a progress-bar-only fix
+- Moved trust signals next to the pay button; rejected a separate security page
+
+**Proposal:** A two-step checkout with guest-first entry, locale-aware address fields, and the full total shown before payment.
+
+**Result:** Checkout completion rose from 62% to 76% after full launch; about $4.2M a year recovered (Finance estimate).
+
 ## TL;DR
 
 Acme Commerce's checkout flow was losing $18M annually to abandonment due to a fragmented 5-step process with hidden trust signals. I led a 4-month redesign that consolidated it to 2 steps, added smart defaults for international users, and surfaced trust badges at decision points. **Result: 23% higher completion rates and $4.2M in recovered annual revenue.**
@@ -63,6 +78,10 @@ I worked embedded with the Checkout team (1 PM, 5 engineers, 1 researcher) and c
 | Unmoderated usability testing | 45 participants |
 | Competitive benchmarking | 5 platforms |
 
+### Research Context
+
+We knew *where* people left but not *why*. Competing explanations: price shock from shipping and tax, lack of trust at payment, or form friction for non-US addresses. **Objective:** find which step loses the most shoppers and why.
+
 ### Key Findings
 
 1. **67% abandoned at payment step**—trust signals were hidden below fold on mobile
@@ -77,6 +96,20 @@ I worked embedded with the Checkout team (1 PM, 5 engineers, 1 researcher) and c
 > — Participant 12, Germany
 
 ## Problem Framing
+
+### Problem Statement (U-B-I-B)
+
+**67% of mobile shoppers who abandon checkout leave at the payment step, because they can't see trust signals or a guest option, so they don't finish buying and Acme loses an estimated $18M a year.**
+
+| | |
+|--|--|
+| **User** | First-time and international shoppers on mobile |
+| **Barrier** | Trust signals below the fold, guest checkout buried, US-only address order |
+| **Impact** | They hesitate at payment and abandon the cart |
+| **Business** | An estimated $18M a year in lost orders |
+| **Evidence** | Session analysis of 10,000 sessions (fictional) |
+
+**Why now:** International revenue was a Q2 goal, and checkout conversion trailed competitors by 15 points. Success measure: checkout completion, baseline 62%.
 
 ### Reframed Problem
 

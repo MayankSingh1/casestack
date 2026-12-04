@@ -167,6 +167,11 @@ References:
   • ai-portfolio-rules.md
   • writing-rules.md
   • nda-handling.md
+  • story-frameworks.md (CPPPR card + 8 beats)
+  • problem-statement.md (U-B-I-B)
+  • research-depth.md
+  • ai-native-case-study.md
+  • hiring-lens.md
 
 To create a case study, ask your AI assistant:
   "Use the case-study skill to document my project"

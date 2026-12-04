@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Casestack case study layouts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #161616;
+      --muted: #5c5852;
+      --paper: #f3f0ea;
+      --line: #ddd6cb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Instrument Sans", "Segoe UI", sans-serif;
+    }
+    main { max-width: 920px; margin: 0 auto; padding: 72px 24px 96px; }
+    p { color: var(--muted); line-height: 1.5; max-width: 38rem; }
+    h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); letter-spacing: -0.04em; line-height: 0.95; font-weight: 500; margin: 0 0 16px; }
+    .kicker { font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
+    ol { list-style: none; padding: 0; margin: 40px 0 0; display: grid; gap: 12px; }
+    a.card {
+      display: grid;
+      grid-template-columns: 92px 1fr auto;
+      gap: 20px;
+      align-items: center;
+      padding: 18px;
+      text-decoration: none;
+      color: inherit;
+      background: #fffdf8;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+    a.card:hover { border-color: #161616; }
+    a.card:focus-visible { outline: 2px solid #161616; outline-offset: 3px; }
+    .swatch { height: 72px; border-radius: 10px; }
+    .name { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.02em; }
+    .fit { color: var(--muted); margin-top: 4px; font-size: 0.95rem; }
+    .id { font-size: 0.75rem; letter-spacing: 0.04em; color: var(--muted); }
+    .s1 { background: linear-gradient(145deg, #141414 40%, #d6ff4a); }
+    .s2 { background: linear-gradient(145deg, #f7f3ec, #8c2f39 140%); }
+    .s3 { background: linear-gradient(145deg, #0c0f12, #7dffb3); }
+    .s4 { background: linear-gradient(145deg, #ff3b1f, #111 70%); }
+    @media (max-width: 640px) {
+      a.card { grid-template-columns: 64px 1fr; }
+      .id { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="kicker">Casestack HTML references</div>
+    <h1>Four case study layouts, one project.</h1>
+    <p>Each file is HTML, CSS, and JavaScript for the same Northline checkout case. Colors and type come from a measured public page. Motion turns off when reduced motion is requested. Open one to use it as that <code>stylePreset</code>.</p>
+    <ol>
+      <li>
+        <a class="card" href="interactive-narrative.html">
+          <span class="swatch s1" aria-hidden="true"></span>
+          <span>
+            <div class="name">Interactive Narrative</div>
+            <div class="fit">Product features, launches, and multi-phase work. Outcome first, numbered phases, sticky chapters.</div>
+          </span>
+          <span class="id">interactive-narrative</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="editorial-longform.html">
+          <span class="swatch s2" aria-hidden="true"></span>
+          <span>
+            <div class="name">Editorial Long-form</div>
+            <div class="fit">Research-heavy and strategy stories. A narrow article, pull quote, and inline figure.</div>
+          </span>
+          <span class="id">editorial-longform</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="data-metrics-led.html">
+          <span class="swatch s3" aria-hidden="true"></span>
+          <span>
+            <div class="name">Data / Metrics-Led</div>
+            <div class="fit">Analytics, internal tools, and impact-heavy work. Metric board, comparison table, and decision matrix.</div>
+          </span>
+          <span class="id">data-metrics-led</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="visual-campaign.html">
+          <span class="swatch s4" aria-hidden="true"></span>
+          <span>
+            <div class="name">Visual Campaign</div>
+            <div class="fit">Brand, campaign, and art direction. Full-bleed panels and a horizontal gallery with short captions.</div>
+          </span>
+          <span class="id">visual-campaign</span>
+        </a>
+      </li>
+    </ol>
+  </main>
+</body>
+</html>

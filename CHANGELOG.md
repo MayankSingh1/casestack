@@ -4,6 +4,8 @@ All notable changes to casestack-skills will be documented in this file.
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-05
+
 ### Added
 - **Designer level selection**: every run now starts by asking the designer's level (Student/Intern, Junior, Mid-level, Senior, Lead/Staff/Principal), role track (UX or Product Designer), and optional target level
 - `references/career-levels.md`: per-level priorities, interview questions, writing tone, and score thresholds

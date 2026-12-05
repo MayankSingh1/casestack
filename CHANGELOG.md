@@ -18,6 +18,7 @@ All notable changes to casestack-skills will be documented in this file.
 - Review: four reader-pass gates, red-flag word scan, insights ≤ 5, research placement, impact baseline, AI layer and target-emphasis checks
 - `validate.js` checks the new references and the optional new fields
 - `private/` folder (git-ignored, not packaged) for personal study notes
+- **Claude and Claude Code support**: `install --claude` installs a self-contained `case-study` skill to `~/.claude/skills/` (or `./.claude/skills/` with `--project`); `export --claude-ai` builds a zip to upload in Claude.ai. `list` and `uninstall --claude` cover Claude Code installs
 
 ### Changed
 - Casestack now supports UX and product designers at every level, not only senior designers

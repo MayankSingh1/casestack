@@ -2,7 +2,7 @@
 
 > Turn raw project material into a polished portfolio case study in one go.
 
-Casestack is an installable AI skill package that helps UX designers and product designers at every level create compelling portfolio case studies: students and interns, junior, mid-level, senior, and lead/staff/principal designers. It works with Cursor, Claude Code, and Codex.
+Casestack is an installable AI skill package that helps UX designers and product designers at every level create compelling portfolio case studies: students and interns, junior, mid-level, senior, and lead/staff/principal designers. It works with **Claude (Claude.ai)**, **Claude Code**, Cursor, and Codex.
 
 ## What It Does
 
@@ -15,7 +15,38 @@ Casestack is an installable AI skill package that helps UX designers and product
 
 ## Installation
 
-### Quick Install (Recommended)
+| Where you use it | Command | Installs to |
+|------------------|---------|-------------|
+| **Claude Code** | `npx casestack-skills install --claude` | `~/.claude/skills/case-study/` |
+| **Claude Code** (one project) | `npx casestack-skills install --claude --project` | `./.claude/skills/case-study/` |
+| **Claude.ai** (web, desktop, mobile) | `npx casestack-skills export --claude-ai` | `casestack-case-study.zip` to upload |
+| **Cursor** | `npx casestack-skills install` | `~/.cursor/skills/casestack/` |
+
+### Claude Code
+
+```bash
+npx casestack-skills install --claude
+```
+
+Start a new Claude Code session, then type `/case-study` or ask *"Help me write a case study for my project."* The skill is one self-contained folder: the router `SKILL.md`, the sub-skills, `references/`, and `templates/`.
+
+Remove it with `npx casestack-skills uninstall --claude`.
+
+### Claude.ai
+
+```bash
+npx casestack-skills export --claude-ai
+```
+
+This writes `casestack-case-study.zip` in the current folder. Then:
+
+1. In Claude.ai, open **Settings → Capabilities** and turn on code execution and file creation.
+2. Go to **Customize → Skills → Upload skill** and pick the zip.
+3. In any chat, ask *"Help me write a case study for my project."*
+
+In Claude.ai the skill writes the case study content and can produce page files for you to download. Building and previewing a Next.js page in your own repo works best in Claude Code or Cursor.
+
+### Cursor (Quick Install)
 
 ```bash
 # Install globally to ~/.cursor/skills/

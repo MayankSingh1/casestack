@@ -1,7 +1,7 @@
 {
   "name": "casestack-skills",
   "version": "1.2.0",
-  "description": "Turn raw project material into a polished portfolio case study in one go. A skill package for UX and product designers at every level, from student to principal, for Cursor, Claude Code, and Codex.",
+  "description": "Turn raw project material into a polished portfolio case study in one go. A skill package for UX and product designers at every level, from student to principal, for Claude (Claude.ai), Claude Code, Cursor, and Codex.",
   "main": "lib/init.js",
   "bin": {
     "casestack": "./bin/casestack.js"
@@ -16,7 +16,9 @@
     "ux-design",
     "product-design",
     "cursor-skill",
+    "claude",
     "claude-code",
+    "claude-skill",
     "codex",
     "figma",
     "next.js"

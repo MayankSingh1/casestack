@@ -108,5 +108,5 @@
     "references/hiring-lens.md",
     "research/case-study-patterns.md"
   ],
-  "platforms": ["cursor", "claude-code", "codex"]
+  "platforms": ["claude", "claude-code", "cursor", "codex"]
 }

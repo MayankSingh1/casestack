@@ -67,5 +67,5 @@
     "references/ai-native-case-study.md",
     "references/hiring-lens.md"
   ],
-  "platforms": ["cursor", "claude-code", "codex"]
+  "platforms": ["claude", "claude-code", "cursor", "codex"]
 }

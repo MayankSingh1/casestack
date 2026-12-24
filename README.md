@@ -431,9 +431,13 @@ This example is written at the Senior level and shows proper structure and writi
 - Next.js portfolio (for page generation)
 - Optional: Figma MCP (for direct Figma access)
 
+## Security
+
+To report a vulnerability, see [SECURITY.md](SECURITY.md). Please do not open a public issue for it.
+
 ## License
 
-MIT
+[MIT](LICENSE). The bundled `skills/awwwards-*` skills are third-party work and keep their own MIT license files.
 
 ---
 

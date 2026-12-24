@@ -1,6 +1,12 @@
 # Casestack
 
+[![npm version](https://img.shields.io/npm/v/casestack-skills.svg)](https://www.npmjs.com/package/casestack-skills)
+[![npm downloads](https://img.shields.io/npm/dm/casestack-skills.svg)](https://www.npmjs.com/package/casestack-skills)
+[![license](https://img.shields.io/npm/l/casestack-skills.svg)](LICENSE)
+
 > Turn raw project material into a polished portfolio case study in one go.
+
+Published on npm as [`casestack-skills`](https://www.npmjs.com/package/casestack-skills).
 
 Casestack is an installable AI skill package that helps UX designers and product designers at every level create compelling portfolio case studies: students and interns, junior, mid-level, senior, and lead/staff/principal designers. It works with **Claude (Claude.ai)**, **Claude Code**, Cursor, and Codex.
 

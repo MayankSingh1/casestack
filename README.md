@@ -6,7 +6,7 @@
 
 > Turn raw project material into a polished portfolio case study in one go.
 
-Published on npm as [`casestack-skills`](https://www.npmjs.com/package/casestack-skills).
+Published on npm as [`casestack-skills`](https://www.npmjs.com/package/casestack-skills). A mirror is published to GitHub Packages as `@mayanksingh1/casestack-skills`; install from npm unless you need the mirror.
 
 Casestack is an installable AI skill package that helps UX designers and product designers at every level create compelling portfolio case studies: students and interns, junior, mid-level, senior, and lead/staff/principal designers. It works with **Claude (Claude.ai)**, **Claude Code**, Cursor, and Codex.
 

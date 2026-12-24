@@ -1,0 +1,50 @@
+name: Publish to GitHub Packages
+
+# Mirrors the npm package to GitHub Packages so it shows in the repository's
+# "Packages" sidebar. npmjs.com stays the main registry and is published by
+# hand; this workflow never touches it.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: publish-github-packages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          registry-url: https://npm.pkg.github.com
+          scope: '@mayanksingh1'
+
+      - name: Validate package
+        run: npm test
+
+      # GitHub Packages only accepts names scoped to the repository owner.
+      # The rename happens in this job's checkout only; package.json in the
+      # repository keeps the unscoped npmjs.com name.
+      - name: Use the GitHub Packages name
+        run: npm pkg set name=@mayanksingh1/casestack-skills
+
+      - name: Publish unless this version is already there
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          if npm view "@mayanksingh1/casestack-skills@$VERSION" version >/dev/null 2>&1; then
+            echo "Version $VERSION is already on GitHub Packages. Nothing to publish."
+            exit 0
+          fi
+          npm publish
